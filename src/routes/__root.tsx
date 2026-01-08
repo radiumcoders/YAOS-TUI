@@ -37,8 +37,9 @@ function RootLayout() {
   // Handle keyboard navigation
   useKeyboard((event: KeyEvent) => {
     if (event.name === "1") router.navigate({ to: "/" });
-    if (event.name === "2") router.navigate({ to: "/about" });
-    if (event.name === "3") router.navigate({ to: "/settings" });
+    if (event.name === "2") router.navigate({ to: "/tools" });
+    if (event.name === "3") router.navigate({ to: "/components" });
+    if (event.name === "a") router.navigate({ to: "/about" });
     if (event.name === "q") renderer.destroy();
   });
 
@@ -54,7 +55,7 @@ function RootLayout() {
         border={["bottom"]}
       >
         <text attributes={TextAttributes.BOLD}>
-          TanStack Router File-Based Demo
+          YAOS - yet-another-open-source
         </text>
         <text attributes={TextAttributes.DIM}>Current: {currentPath}</text>
       </box>
@@ -85,21 +86,30 @@ function RootLayout() {
         </text>
         <text
           attributes={
-            currentPath === "/about"
+            currentPath === "/tools"
               ? TextAttributes.BOLD | TextAttributes.UNDERLINE
               : TextAttributes.NONE
           }
         >
-          [2] About
+          [2] Tools
         </text>
         <text
           attributes={
-            currentPath === "/settings"
+            currentPath === "/components"
               ? TextAttributes.BOLD | TextAttributes.UNDERLINE
               : TextAttributes.NONE
           }
         >
-          [3] Settings
+          [3] Components
+        </text>
+        <text
+          attributes={
+            currentPath === "/about"
+              ? TextAttributes.BOLD | TextAttributes.UNDERLINE
+              : TextAttributes.DIM
+          }
+        >
+          [a] About
         </text>
         <text attributes={TextAttributes.DIM}>[q] Quit</text>
       </box>
